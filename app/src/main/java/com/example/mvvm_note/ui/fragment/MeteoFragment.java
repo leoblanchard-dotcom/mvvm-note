@@ -15,6 +15,7 @@ import com.bumptech.glide.Glide;
 import com.example.mvvm_note.R;
 import com.example.mvvm_note.data.model.Weather;
 import com.example.mvvm_note.databinding.FragmentMeteoBinding;
+import com.example.mvvm_note.viewmodel.AvisSeance;
 import com.example.mvvm_note.viewmodel.MeteoViewModel;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -69,6 +70,22 @@ public class MeteoFragment extends Fragment {
                     msg == null ? View.GONE : View.VISIBLE);
         });
 
+        // Qualité de l'air : libellé français de l'indice + PM2,5 en µg/m³
+        viewModel.getAir().observe(getViewLifecycleOwner(), air -> {
+            if (air != null && air.getMesure() != null
+                    && air.getMesure().getIndice() != null) {
+                binding.textAirLabel.setText(AvisSeance.libelleIndiceAir(
+                        air.getMesure().getIndice().getAqi()));
+                binding.textAirPm25.setText(getString(
+                        R.string.format_pm25,
+                        air.getMesure().getComposants().getPm25()));
+                binding.textAirPm25.setVisibility(View.VISIBLE);
+            } else {
+                binding.textAirLabel.setText(R.string.air_chargement);
+                binding.textAirPm25.setVisibility(View.GONE);
+            }
+        });
+
         binding.buttonActualiser.setOnClickListener(
                 v -> viewModel.actualiser());
 
@@ -84,6 +101,13 @@ public class MeteoFragment extends Fragment {
                     meteo.getMain().getTemperature());
             NavDirections action =
                     MeteoFragmentDirections.actionMeteoFragmentToMeteoDetailsFragment(temp);
+            NavHostFragment.findNavController(this).navigate(action);
+        });
+
+        // Vers l'écran « Avis sur la séance »
+        binding.buttonAvis.setOnClickListener(v -> {
+            NavDirections action =
+                    MeteoFragmentDirections.actionMeteoFragmentToAvisFragment();
             NavHostFragment.findNavController(this).navigate(action);
         });
 

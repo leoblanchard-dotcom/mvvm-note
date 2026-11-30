@@ -15,4 +15,16 @@
     <string name="meteo_pas_chargee">Les données météo ne sont pas encore chargées</string>
     <string name="format_temperature">%1$.1f °C</string>
     <string name="format_details">%1$s · humidité %2$d&#160;%%</string>
+
+    <!-- Qualité de l'air (écran d'accueil + écran avis) -->
+    <string name="qualite_air">Qualité de l&#8217;air</string>
+    <string name="format_pm25">PM2,5 : %1$.1f µg/m³</string>
+    <string name="air_chargement">Chargement de la qualité de l&#8217;air…</string>
+
+    <!-- Écran « Avis sur la séance » -->
+    <string name="meteo_actuelle">Météo actuelle</string>
+    <string name="avis">Avis sur la séance</string>
+    <string name="seance_terre">Séance sur terre</string>
+    <string name="seance_eau">Séance sur eau</string>
+    <string name="avis_donnees_manquantes">Les données ne sont pas encore chargées…</string>
 </resources>
